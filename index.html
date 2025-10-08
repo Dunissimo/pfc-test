@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./common.css">
+    <link rel="stylesheet" href="./index.css">;
+    <link rel="stylesheet" href="./media.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="block-spacing loyalty-program">
+            <img class="loyalty-program__image" src="./images/loyalty-program-img.png" alt="">
+            <img class="loyalty-program__bars" src="./images/loyalty-program-bars.png" alt="">
+
+            <h1 class="loyalty-program__title">Программа <br> лояльности ФК «Сочи»</h1>
+
+            <p class="loyalty-program__par loyalty-program__par--first">
+                Зарегистрируйся или авторизуйся на сайте и получай все преимущества новой программы лояльности клуба. Будь частью большой футбольной семьи!
+            </p>
+
+            <p class="loyalty-program__par">
+                Добро пожаловать в стаю, БАРС!
+            </p>
+
+            <button class="loyalty-button loyalty-button--icon loyalty-program__join">Присоединиться</button>
+        </div>
+
+        <div class="block-spacing loyalty-block video">
+            <img class="video__play" src="./images/video-play.png" alt=""/>
+            <img class="video__preview" src="./images/video-preview.png" alt="">
+
+            <video class="video__player"></video>
+        </div>
+
+        <div class="block-spacing loyalty-block points">
+            <h2 class="loyalty-title points__main-title">Зарабатывай и трать баллы</h2>
+
+            <div class="points__rate">
+                <img src="./images/points__rate-icon.png" alt="">
+                
+                <div class="points__rate-text">
+                    <p class="points__rate-text-par">
+                        Баллы - внутренняя валюта ФК “Сочи”
+                    </p>
+
+                    <p class="points__rate-text-par">
+                        Курс Барса: 1 балл = 1 рубль
+                    </p>
+                </div>
+            </div>
+
+            <div class="points__title">Как зарабатывать баллы?</div>
+            
+            <div class="points__list points__list--earn">
+                <div class="points__item">
+                    <div class="points__item-text">
+                        <h3 class="points__item-title">Купить</h3>
+
+                        <p class="points__item-description">билеты/абонементы/сертификаты/парковку/атрибутику</p>
+                    </div>
+                    
+                    <img class="points__item-image" src="./images/points__item-1.png" alt="">
+                </div>
+                <div class="points__item">
+                    <div class="points__item-text">
+                        <h3 class="points__item-title">Заполнить</h3>
+
+                        <p class="points__item-description">поля в личном кабинете</p>
+                    </div>
+
+                    <img class="points__item-image" src="./images/points__item-2.png" alt="">
+                </div>
+                <div class="points__item">
+                    <div class="points__item-text">
+                        <h3 class="points__item-title">Получить</h3>
+                        
+                        <p class="points__item-description">достижение</p>
+                    </div>
+
+                    <img class="points__item-image" src="./images/points__item-3.png" alt="">
+                </div>
+                <div class="points__item">
+                    <div class="points__item-text">
+                        <h3 class="points__item-title">Выполнить</h3>
+                        
+                        <p class="points__item-description">задание</p>
+                    </div>
+
+                    <img class="points__item-image" src="./images/points__item-4.png" alt="">
+                </div>
+            </div>
+            
+            <div class="points__title">Как тратить баллы?</div>
+
+            <div class="points__list points__list--spend">
+                <div class="points__item">
+                    <h3 class="points__item-title">На билеты, абонементы, <br> парковки, сертификаты</h3>
+                    
+                    <div class="points__item-row">
+                        <p class="points__item-description">до 90%</p>
+
+                        <img class="points__item-image" src="./images/points__item-row-1.png" alt="">
+                    </div>
+                </div>
+                <div class="points__item">
+                    <h3 class="points__item-title">На атрибутику</h3>
+
+                    <div class="points__item-row">
+                        <p class="points__item-description">до 50%</p>
+                        
+                        <img class="points__item-image" src="./images/points__item-row-2.png" alt="">
+                    </div>
+                </div>
+            </div>
+
+            <button class="loyalty-button loyalty-button--centered points__button">Сколько у меня баллов?</button>
+        </div>
+
+        <div class="block-spacing loyalty-block rank">
+            <h2 class="loyalty-title rank__main-title">Повышай свой ранг</h2>
+
+            <p class="loyalty-description rank__description">Чем выше ранг, тем больше кэшбек баллами с каждой покупки</p>
+
+            <div class="rank__list">
+                <div class="rank__item rank__item--active" data-tab="1">
+                    <span>Новичок</span>
+                    <span>Кешбэк 5%</span>
+                </div>
+                <div class="rank__item" data-tab="2">
+                    <span>Любитель</span>
+                    <span>Кешбэк 10%</span>
+                </div>
+                <div class="rank__item" data-tab="3">
+                    <span>Эксперт</span>
+                    <span>Кешбэк 15%</span>
+                </div>
+                <div class="rank__item" data-tab="4">
+                    <span>Мастер</span>
+                    <span>Кешбэк 20%</span>
+                </div>
+                <div class="rank__item" data-tab="5">
+                    <span>Легенда</span>
+                    <span>Кешбэк 25%</span>
+                </div>
+            </div>
+
+            <div class="rank__current-item">
+                <div class="rank__current-item-image">
+                    <img src="./images/rank-1.png" alt="">
+                </div>
+
+                <div class="rank__current-item-required">
+                    <ul>
+                        <li>зарегистрироваться на сайте store.pfcsochi.ru</li>
+                    </ul>
+
+                    <button class="loyalty-button loyalty-button--centered">Какой у меня ранг?</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="block-spacing loyalty-block achievements">
+            <h2 class="loyalty-title achievements__main-title">Получай достижения</h2>
+            
+            <p class="loyalty-description achievements__description">Это награды за твою активность. Выполняй условия для получения каждого достижения и зарабатывай баллы!</p>
+
+            <div class="achievements__slider-wrapper">
+                <div class="swiper achievements__slider">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide achievements__slide">
+                            <img class="achievements__slide-image" src="./images/achievements-1.png" alt="">
+                            
+                            <span class="achievements__slide-points">50</span>
+
+                            <span class="achievements__slide-title">Верный Барс</span>
+                        </div>
+                        <div class="swiper-slide achievements__slide">
+                            <img class="achievements__slide-image" src="./images/achievements-2.png" alt="">
+                            
+                            <span class="achievements__slide-points">20</span>
+
+                            <span class="achievements__slide-title">Барс Общительный</span>
+                        </div>
+                        <div class="swiper-slide achievements__slide">
+                            <img class="achievements__slide-image" src="./images/achievements-3.png" alt="">
+                            
+                            <span class="achievements__slide-points">50</span>
+
+                            <span class="achievements__slide-title">Преданный Барс</span>
+                        </div>
+                        <div class="swiper-slide achievements__slide">
+                            <img class="achievements__slide-image" src="./images/achievements-4.png" alt="">
+                            
+                            <span class="achievements__slide-points">50</span>
+
+                            <span class="achievements__slide-title">Барс Кропотливый</span>
+                        </div>
+                        <div class="swiper-slide achievements__slide">
+                            <img class="achievements__slide-image" src="./images/achievements-5.png" alt="">
+                            
+                            <span class="achievements__slide-points">150</span>
+
+                            <span class="achievements__slide-title">Барс Привилегированный</span>
+                        </div>
+                        <div class="swiper-slide achievements__slide">
+                            <img class="achievements__slide-image" src="./images/achievements-6.png" alt="">
+                            
+                            <span class="achievements__slide-points">100</span>
+
+                            <span class="achievements__slide-title">Барс Брендированный</span>
+                        </div>
+                        <div class="swiper-slide achievements__slide">
+                            <img class="achievements__slide-image" src="./images/achievements-7.png" alt="">
+                            
+                            <span class="achievements__slide-points">50</span>
+
+                            <span class="achievements__slide-title">Барс Наблюдательный</span>
+                        </div>
+                        <div class="swiper-slide achievements__slide">
+                            <img class="achievements__slide-image" src="./images/achievements-8.png" alt="">
+                            
+                            <span class="achievements__slide-points">100</span>
+
+                            <span class="achievements__slide-title">Барсиня</span>
+                        </div>
+                        <div class="swiper-slide achievements__slide">
+                            <img class="achievements__slide-image" src="./images/achievements-9.png" alt="">
+                            
+                            <span class="achievements__slide-points">50</span>
+
+                            <span class="achievements__slide-title">Барс Дружелюбный</span>
+                        </div>
+                        <div class="swiper-slide achievements__slide">
+                            <img class="achievements__slide-image" src="./images/achievements-10.png" alt="">
+                            
+                            <span class="achievements__slide-points">200</span>
+
+                            <span class="achievements__slide-title">Барс Теплолюбивый</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-button-prev achievements__slider-prev"></div>
+                <div class="slider-button-next achievements__slider-next"></div>
+            </div>
+            
+
+            <button class="loyalty-button loyalty-button--centered">Смотреть мои достижения</button>
+        </div>
+
+        <div class="block-spacing loyalty-block tasks">
+            <h2 class="loyalty-title tasks__main-title">Выполняй задания</h2>
+            
+            <p class="loyalty-description tasks__description">
+                При покупке билетов и абонементов появляется возможность выполнять задания: "Угадай счёт", "Угадай стартовый состав", "Кто забьёт гол?". <br>
+                За каждое правильно выполненное задание получай баллы!
+            </p>
+
+            <div class="tasks__list">
+                <div class="tasks__item">
+                    <img class="tasks__item-image" src="./images/tasks-1.png" alt="">
+
+                    <span class="tasks__item-badge">200</span>
+                </div>
+                
+                <div class="tasks__item">
+                    <img class="tasks__item-image" src="./images/tasks-2.png" alt="">
+
+                    <span class="tasks__item-badge">200</span>
+                </div>
+                
+                <div class="tasks__item">
+                    <img class="tasks__item-image" src="./images/tasks-3.png" alt="">
+
+                    <span class="tasks__item-badge">200</span>
+                </div>
+            </div>
+
+            <button class="loyalty-button loyalty-button--centered">Выполнить мои задания</button>
+        </div>
+
+        <div class="block-spacing loyalty-block challenges">
+            <h2 class="loyalty-title challenges__main-title">Проходи челленджи</h2>
+            
+            <p class="loyalty-description challenges__description">Становись свидетелем интересных моментов игры и накапливай их, просто покупая билеты и посещая стадион!</p>
+
+            <div class="challenges__slider-wrapper">
+                <div class="swiper challenges__slider">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide challenges__slide">
+                            <div class="challenges__slide-text">
+                                <h3 class="challenges__slide-title">Гол</h3>
+
+                                <span class="challenges__slide-description">Увидеть мяч, забитый в ворота соперника</span>
+                            </div>
+                            <img class="challenges__slide-image" src="./images/challenges-1.png" alt="">
+                        </div>
+                        <div class="swiper-slide challenges__slide">
+                            <div class="challenges__slide-text">
+                                <h3 class="challenges__slide-title">Дубль</h3>
+
+                                <span class="challenges__slide-description">Увидеть 2 гола одного игрока в одном матче</span>
+                            </div>
+                            <img class="challenges__slide-image" src="./images/challenges-2.png" alt="">
+                        </div>
+                        <div class="swiper-slide challenges__slide">
+                            <div class="challenges__slide-text">
+                                <h3 class="challenges__slide-title">Хет-трик</h3>
+
+                                <span class="challenges__slide-description">Увидеть 3 гола одного игрока в одном матче</span>
+                            </div>
+                            <img class="challenges__slide-image" src="./images/challenges-3.png" alt="">
+                        </div>
+                        <div class="swiper-slide challenges__slide">
+                            <div class="challenges__slide-text">
+                                <h3 class="challenges__slide-title">«Сухая» победа</h3>
+
+                                <span class="challenges__slide-description">Увидеть победу команды без пропущенных голов</span>
+                            </div>
+                            <img class="challenges__slide-image" src="./images/challenges-4.png" alt="">
+                        </div>
+                        <div class="swiper-slide challenges__slide">
+                            <div class="challenges__slide-text">
+                                <h3 class="challenges__slide-title">#5</h3>
+
+                                <span class="challenges__slide-description">#5</span>
+                            </div>
+                            <img class="challenges__slide-image" src="./images/challenges-1.png" alt="">
+                        </div>
+                        <div class="swiper-slide challenges__slide">
+                            <div class="challenges__slide-text">
+                                <h3 class="challenges__slide-title">#6</h3>
+
+                                <span class="challenges__slide-description">#6</span>
+                            </div>
+                            <img class="challenges__slide-image" src="./images/challenges-2.png" alt="">
+                        </div>
+                        <div class="swiper-slide challenges__slide">
+                            <div class="challenges__slide-text">
+                                <h3 class="challenges__slide-title">#7</h3>
+
+                                <span class="challenges__slide-description">#7</span>
+                            </div>
+                            <img class="challenges__slide-image" src="./images/challenges-3.png" alt="">
+                        </div>
+                        <div class="swiper-slide challenges__slide">
+                            <div class="challenges__slide-text">
+                                <h3 class="challenges__slide-title">#8</h3>
+
+                                <span class="challenges__slide-description">#8</span>
+                            </div>
+                            <img class="challenges__slide-image" src="./images/challenges-4.png" alt="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-button-prev challenges__slider-prev"></div>
+                <div class="slider-button-next challenges__slider-next"></div>
+            </div>
+
+            <button class="loyalty-button loyalty-button--centered">На страницу моих челленджей</button>
+        </div>
+
+        <div class="block-spacing loyalty-block ref">
+            <h2 class="ref__title">Приглашай друзей, и получайте баллы вместе!</h2>
+
+            <p class="ref__description">Копируйте реферальную ссылку в личном кабинете и отправляйте друзьям. При регистрации вашего друга по этой ссылке вы получите 50 баллов, и ваш друг получит 50 приветственных баллов!</p>
+            
+            <button class="loyalty-button ref__button">Пригласить друга</button>
+
+            <img class="ref__bg" src="./images/ref-bg.png" alt="">
+        </div>
+
+        <div class="block-spacing loyalty-block share">
+            <h2 class="loyalty-title share__title">Правила программы лояльности «Барс»</h2>
+            <button class="loyalty-button loyalty-button--icon share__button">Прочитать</button>
+        </div>
+
+        <div class="block-spacing loyalty-block faq">
+            <h2 class="faq__title">Частые вопросы</h2>
+
+            <div class="faq__list">
+                <div class="faq__item">
+                    <div class="faq__item-text">
+                        <div class="faq__item-question">Как вступить в Программу лояльности?</div>
+                        <div class="faq__item-answer">Ответ #1</div>
+                    </div>
+                    <div class="faq__item-button"></div>
+                </div>
+                
+                <div class="faq__item">
+                    <div class="faq__item-text">
+                        <div class="faq__item-question">Что такое Баллы?</div>
+                        <div class="faq__item-answer">Ответ #2</div>
+                    </div>
+                    <div class="faq__item-button"></div>
+                </div>
+                
+                <div class="faq__item">
+                    <div class="faq__item-text">
+                        <div class="faq__item-question">Что такое Ранг?</div>
+                        <div class="faq__item-answer">Ответ #3</div>
+                    </div>
+                    <div class="faq__item-button"></div>
+                </div>
+                
+                <div class="faq__item">
+                    <div class="faq__item-text">
+                        <div class="faq__item-question">Что такое Достижения?</div>
+                        <div class="faq__item-answer">Ответ #4</div>
+                    </div>
+                    <div class="faq__item-button"></div>
+                </div>
+                
+                <div class="faq__item">
+                    <div class="faq__item-text">
+                        <div class="faq__item-question">Что такое Задания?</div>
+                        <div class="faq__item-answer">Ответ #5</div>
+                    </div>
+                    <div class="faq__item-button"></div>
+                </div>
+                
+                <div class="faq__item">
+                    <div class="faq__item-text">
+                        <div class="faq__item-question">Что делать, если остались вопросы?</div>
+                        <div class="faq__item-answer">Очень длинный длинный длинный длинный длинный длинный длинный длинный длинный длинный длинный длинный ответ #6</div>
+                    </div>
+                    <div class="faq__item-button"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-manager"></div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+.loyalty-program {
+    padding: 30px 50px 50px 50px;
+    background-color: #05314E;
+    background-image: url('./images/loyalty-program-bg.png');
+    border-radius: 32px;
+    color: #fff;
+    font-weight: 500;
+    position: relative;
+}
+
+.loyalty-program__bars {
+    position: absolute;
+    bottom: 0;
+    right: -100px;
+}
+
+.loyalty-program__title {
+    margin: 0;
+    margin-bottom: 16px;
+    font-weight: 500;
+    line-height: 120%;
+    font-size: 40px;
+    letter-spacing: 1.1px;
+}
+
+.loyalty-program__par {
+    max-width: 502px;
+    margin: 0;
+    font-size: 20px;
+    line-height: 120%;
+    color: #F1F3F5;
+}
+
+.loyalty-program__par--first {
+    margin-bottom: 20px;
+}
+
+.loyalty-program__join {
+    margin-top: 60px;
+    gap: 16px;
+}
+
+.loyalty-program__join::before {
+    width: 20px;
+    height: 20px;
+}
+
+
+.video {
+    padding: 0;
+    position: relative;
+}
+
+.video--active .video__play,
+.video--active .video__preview {
+    display: none;
+}
+
+.video--active .video__player {
+    display: block;
+}
+
+.video__play {
+    display: block;
+    width: 80px;
+    height: 80px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    cursor: pointer;
+}
+
+.video__preview {
+    width: 100%;
+    height: 100%;
+    border-radius: 32px;
+}
+
+.video__player {
+    display: none;
+    width: 100%;
+    border-radius: 32px;
+}
+
+
+.points__main-title {
+    margin-bottom: 20px;
+}
+
+.points__rate {
+    margin-bottom: 40px;
+    display: flex;
+    gap: 16px;
+}
+
+.points__rate-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #7B8A9A;
+    font-weight: 500;
+}
+
+.points__rate-text-par {
+    margin: 0;
+}
+
+.points__title {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 20px 0;
+    border-radius: 10px;
+    color: #1E1E1E;
+    font-size: 26px;
+    line-height: 120%;
+    font-weight: 500;
+    text-align: center;
+    background: #FCBC00;
+}
+
+.points__list {
+    display: flex;
+    gap: 20px;
+}
+
+.points__list--earn {
+    margin-bottom: 20px;
+}
+
+.points__item {
+    padding: 20px;
+    color: #fff;
+    border-radius: 10px;
+    background: #05314E;
+
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+}
+
+.points__list--earn .points__item {
+    width: calc(25% - 10px);
+    gap: 60px;
+}
+
+.points__list--spend .points__item {
+    width: calc(50% - 10px);
+    gap: 40px;
+}
+
+.points__item-title {
+    margin: 0;
+    margin-bottom: 4px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.points__item-description {
+    margin: 0;
+    font-weight: 500;
+}
+ 
+.points__item-row {
+    width: 100%;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+}
+
+.points__item-row .points__item-description {
+    padding-bottom: 10px;
+    font-size: 68px;
+    font-weight: 500;
+    position: relative;
+}
+
+.points__item-row .points__item-description::after {
+    content: 'от суммы заказа';
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+.rank__list {
+    display: flex;
+    gap: 20px;
+}
+
+.rank__item {
+    width: calc(25% - 10px);
+    padding: 7px 15px;
+    border-radius: 10px;
+    background: #05314E;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.rank__item:not(.rank__item--active):hover {
+    opacity: 0.8;
+}
+
+.rank__item--active {
+    background: #FCBC00;
+}
+
+.rank__item span {
+    margin: 0;
+    display: block;
+}
+
+.rank__item span:first-child {
+    margin-bottom: 5px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.rank__current-item {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+}
+
+.rank__current-item-image {
+    width: calc(50% - 10px);
+    height: 307px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rank__current-item-required {
+    width: calc(50% - 10px);
+}
+
+.rank__current-item-required ul {
+    margin: 0;
+    padding: 20px;
+    padding-left: 36px;
+    background: #F1F3F5;
+    font-weight: 500;
+    color: #7B8A9A;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rank__current-item-required ul li {
+    font-weight: 500;
+}
+
+
+.achievements__slider-wrapper,
+.challenges__slider-wrapper {
+    position: relative;
+}
+
+.achievements__slide {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.achievements__slide-points {
+    width: 100%;
+    margin-top: 20px;
+    padding: 3px 0;
+    background: #FCBC00;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: block;
+    border-radius: 10px;
+}
+
+.achievements__slide-title {
+    margin-top: 10px;
+    display: block;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.tasks__description {
+    max-width: 652px;
+    letter-spacing: 0;
+}
+
+.tasks__list {
+    display: flex;
+    gap: 20px;
+}
+
+.tasks__item {
+    width: calc(33.333% - 10px);
+    padding: 25px 0;
+    border-radius: 10px;
+    background: #05314E;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.tasks__item:nth-child(1) {
+    background-image: url('./images/tasks-1-bg.png');
+}
+.tasks__item:nth-child(2) {
+    background-image: url('./images/tasks-2-bg.png');
+}
+.tasks__item:nth-child(3) {
+    background-image: url('./images/tasks-3-bg.png');
+}
+
+.tasks__item-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    border-radius: 10px;
+    background: #FCBC00;
+    padding: 3px 20px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    gap: 2px;
+    align-items: center;
+}
+
+.tasks__item-badge::before {
+    content: '';
+    background: url('./images/loyalty-program-join.svg');
+    background-size: cover;
+    display: block;
+    width: 12px;
+    height: 12px;
+}
+
+
+.challenges__description {
+    max-width: 460px;
+}
+
+.challenges__slide {
+    height: 180px !important;
+    padding: 12px;
+    background: #05314E;
+    color: #fff;
+    display: flex !important;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.challenges__slide:hover .challenges__slide-description {
+    opacity: 1;
+}
+
+.challenges__slide-title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.challenges__slide-description {
+    margin: 0;
+    margin-top: 4px;
+    display: block;
+    font-weight: 500;
+    opacity: 0;
+    transition: .15s;
+    letter-spacing: 0;
+}
+
+
+
+.ref {
+    background: #268FEC;
+    color: #fff;
+    position: relative;
+}
+
+.ref__title {
+    max-width: 632px;
+    margin: 0;
+    margin-bottom: 16px;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.ref__description {
+    max-width: 632px;
+    margin-bottom: 40px;
+    color: #E7EDF3;
+    line-height: 130%;
+    font-weight: 500;
+}
+
+.ref__button {
+    background: #FCBC00;
+    color: #1E1E1E;
+}
+
+.ref__button:hover {
+    background: #dba400;
+}
+
+.ref__bg {
+    position: absolute;
+    top: 0;
+    right: 42px;
+}
+
+
+.share {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.share__title {
+    margin: 0;
+    font-size: 20px;
+}
+
+.share__button {
+    gap: 16px;
+}
+
+.share__button::before { 
+    width: 20px;
+    height: 20px;
+}
+
+
+
+.faq__title {
+    margin: 0;
+    margin-bottom: 40px;
+    color: #000;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.faq__list {
+    box-shadow: 0 1px 0 0 #E8EDF0 inset;
+}
+
+.faq__item {
+    padding: 16px 0;
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    box-shadow: 0 -1px 0 0 #E8EDF0 inset;
+}
+
+.faq__item--active .faq__item-answer {
+    max-height: 1000px;
+    margin-top: 10px;
+    opacity: 1;
+}
+
+.faq__item--active .faq__item-button {
+    transform: rotate(45deg);
+}
+
+.faq__item-text {
+    padding: 16px 0;
+    padding-right: 45px;
+}
+
+.faq__item-answer {
+    max-height: 0;
+    opacity: 0;
+    transition: .3s;
+}
+
+.faq__item-button {
+    width: 56px;
+    height: 56px;
+    padding: 16px;
+    border-radius: 50%;
+    background: url('./images/faq-plus.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    border: 1px solid #D2D7DB;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.faq__item-button:hover {
+    background-color: #D2D7DB;
+}
+
+.faq__item-question {
+    font-size: 20px;
+    font-weight: 500;
+    color: #000;
+}

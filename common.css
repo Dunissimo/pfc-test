@@ -1,0 +1,124 @@
+* {
+    font-family: "Inter", sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url('./images/main-bg.png');
+}
+
+.wrapper {
+    max-width: 1184px;
+    margin: 0 auto;
+    letter-spacing: 1px;
+}
+
+.loyalty-title {
+    margin: 0px;
+    margin-bottom: 16px;
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 120%;
+    color: #05314E;
+}
+
+.loyalty-button {
+    padding: 12px 32px;
+    border-radius: 32px;
+    background: #268FEC;
+    font-weight: 500;
+    line-height: 130%;
+    font-size: 16px;
+    color: #fff;
+    border: none;
+    transition: .15s;
+    cursor: pointer;
+}
+
+.loyalty-button:hover {
+    background: #0f304d;
+}
+
+.loyalty-button:active {
+    transform: scale(0.95);
+}
+
+.loyalty-button--centered {
+    margin: 0 auto;
+    margin-top: 40px;
+    display: block;
+}
+
+.loyalty-button--icon {
+    display: flex;
+    align-items: center;
+}
+
+.loyalty-button--icon::before {
+    content: url('./images/loyalty-program-join.svg');
+    display: block;
+}
+
+.loyalty-block {
+    padding: 50px;
+    background: #fff;
+    border-radius: 32px;
+}
+
+.loyalty-description {
+    max-width: 567px;
+    margin: 0;
+    margin-bottom: 40px;
+    color: #7B8A9A;
+    font-weight: 500;
+    letter-spacing: 1px;
+    line-height: 130%;
+}
+
+.block-spacing {
+    margin-bottom: 50px;
+}
+
+
+.slider-button-prev,
+.slider-button-next {
+    padding: 11px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #fff;
+    border-radius: 50%;
+    border: 1px solid #F1F3F5;
+    z-index: 19999;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.slider-button-prev.swiper-button-disabled,
+.slider-button-next.swiper-button-disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.slider-button-prev:hover,
+.slider-button-next:hover {
+    background: #cccccc;
+}
+
+.slider-button-prev::after,
+.slider-button-next::after {
+    content: url('./images/achievements-arrow.png');
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+.slider-button-prev {
+    left: -32px;
+}
+
+.slider-button-next {
+    right: -32px;
+    transform: translateY(-50%) rotate(180deg);
+}
