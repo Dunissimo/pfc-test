@@ -184,6 +184,11 @@
     .faq__item-question {
         font-size: 16px;
     }
+
+    .contact-manager__form {
+        display: flex;
+        flex-direction: column;
+    }
 }
 
 @media (max-width: 600px) {

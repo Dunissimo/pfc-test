@@ -177,6 +177,21 @@ document.addEventListener('DOMContentLoaded', () => {
             button.parentNode.classList.toggle('faq__item-top--active');
         }
     });
+
+
+    // Inputs
+
+    document.querySelectorAll('.contact-manager__form-group .input').forEach((input) => {
+        input.addEventListener('blur', () => {
+            
+            if (input.value) {
+                console.log(input.classList);
+                input.classList.add('not-empty');
+            } else {
+                input.classList.remove('not-empty');
+            }
+        });
+    });
 });
 
 function changeImage(img, src) {
@@ -232,7 +247,7 @@ function changeItems({list, index, oldItems, newItems}) {
         height: newHeight,
         ease: "power2.out",
         onComplete: () => {
-        list.style.height = 'auto';
+            list.style.height = 'auto';
         }
     });
 

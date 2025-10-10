@@ -440,7 +440,7 @@
 }
 
 .challenges__slide {
-    height: 180px !important;
+    height: auto !important;
     padding: 12px;
     background: #05314E;
     color: #fff;
@@ -464,6 +464,7 @@
 
 .challenges__slide-description {
     margin: 0;
+    margin-bottom: 20px;
     margin-top: 4px;
     display: block;
     font-weight: 500;
@@ -472,6 +473,9 @@
     letter-spacing: 0;
 }
 
+.challenges__slide-description--big {
+    font-size: 12px;
+}
 
 
 .ref {
@@ -520,6 +524,7 @@
     justify-content: center;
     align-items: center;
     gap: 30px;
+    padding: 28px 0;
 }
 
 .share__title {
@@ -610,4 +615,148 @@
     font-size: 20px;
     font-weight: 500;
     color: #000;
+}
+
+
+.contact-manager__title {
+    color: #000;
+}
+
+.contact-manager__form {
+    display: grid;
+    grid-template-columns: repeat(2, calc(50% - 10px));
+    grid-template-rows: repeat(3, auto);
+    gap: 20px;
+}
+
+.contact-manager__form input,
+.contact-manager__form select,
+.contact-manager__form textarea {
+    padding: 18px 16px;
+    border-radius: 4px;
+    border: 1px solid #D2D7DB;
+}
+
+.contact-manager__form select {
+    appearance: none;
+    color: #92969E;
+}
+
+.contact-manager__form textarea {
+    max-width: 100%;
+    min-width: 100%;
+    min-height: 135px;
+    display: block;
+    justify-self: start;
+    max-height: 400px;
+}
+
+.contact-manager__form-group.textarea,
+.contact-manager__policy {
+    grid-column: 1 / 3;
+}
+
+.contact-manager__policy a {
+    color: #268FEC;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.contact-manager__button {
+    margin-top: 20px;
+}
+
+.contact-manager__policy {
+    position: relative;
+    display: inline-block;
+    padding-left: 27px;
+    cursor: pointer;
+    font-size: 16px;
+    user-select: none;
+}
+
+.contact-manager__policy input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.contact-manager__policy-checkbox {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 20px;
+    width: 20px;
+    background-color: #fff;
+    border: 1px solid #BDC5CD;
+    border-radius: 5px;
+}
+
+.contact-manager__policy input:checked ~ .contact-manager__policy-checkbox {
+    background-color: #2196F3;
+    border-color: #2196F3;
+}
+
+.contact-manager__policy-checkbox::after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.contact-manager__policy input:checked ~ .contact-manager__policy-checkbox::after {
+    display: block;
+}
+
+.contact-manager__policy .contact-manager__policy-checkbox::after {
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.contact-manager__form-group {
+    width: 100%;
+    margin: 0;
+    position: relative;
+}
+
+.contact-manager__form-group input {
+    width: 100%;
+    outline: none;
+    font-size: 16px;
+}
+
+.contact-manager__form-group textarea {
+    width: 100%;
+    outline: none;
+    font-size: 16px;
+}
+
+.contact-manager__form-group label {
+    position: absolute;
+    top: 18px;
+    left: 16px;
+    color: #999;
+    font-size: 16px;
+    pointer-events: none;
+    transition: all 0.2s ease-out;
+}
+
+.contact-manager__form-group .input:focus,
+.contact-manager__form-group .input.not-empty {
+    padding-top: 27px;
+    padding-bottom: 9px;
+}
+
+.contact-manager__form-group .input:focus + label,
+.contact-manager__form-group .input.not-empty + label {
+  top: 8px;
+  font-size: 14px;
+  color: #92969E;
 }
