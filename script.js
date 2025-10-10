@@ -83,12 +83,16 @@ document.addEventListener('DOMContentLoaded', () => {
         },
     };
 
+    let currentId = 1;
+    let index = 0;
+
     tabsList.addEventListener('click', (e) => {
         const clickedTab = e.target.closest('.rank__item');
+        const newId = clickedTab?.dataset.tab;
 
-        if (!clickedTab) return;
+        if (!newId || newId === currentId) return;
 
-        const currentId = clickedTab.dataset.tab;
+        currentId = newId;
         const tabData = tabsMap[currentId];
 
         if (!tabData) return;
@@ -97,11 +101,19 @@ document.addEventListener('DOMContentLoaded', () => {
         clickedTab.classList.add(ACTIVE_CLASS);
 
         if (imageEl) {
-            imageEl.src = `./images/${tabData.image}`;
+            changeImage(imageEl, `./images/${tabData.image}`)
         }
 
         if (requiresList) {
-            requiresList.innerHTML = tabData.requires.map(req => `<li>${req}</li>`).join('');
+            const oldItems = requiresList.querySelectorAll('li');
+            const newItems = tabData.requires;
+            
+            changeItems({
+                list: requiresList,
+                index,
+                oldItems,
+                newItems
+            });
         }
     });
 
@@ -115,6 +127,21 @@ document.addEventListener('DOMContentLoaded', () => {
             nextEl: '.achievements__slider-next',
             prevEl: '.achievements__slider-prev',
         },
+
+        breakpoints: {
+            0: {
+                slidesPerView: 1,
+            },
+            600: {
+                slidesPerView: 2,
+            },
+            900: {
+                slidesPerView: 3,
+            },
+            1024: {
+                slidesPerView: 4
+            }
+        }
     });
 
     const swiper2 = new Swiper('.challenges__slider', {
@@ -125,6 +152,18 @@ document.addEventListener('DOMContentLoaded', () => {
             nextEl: '.challenges__slider-next',
             prevEl: '.challenges__slider-prev',
         },
+
+        breakpoints: {
+            0: {
+                slidesPerView: 1,
+            },
+            768: {
+                slidesPerView: 2,
+            },
+            1024: {
+                slidesPerView: 4
+            }
+        }
     });
 
     
@@ -135,7 +174,75 @@ document.addEventListener('DOMContentLoaded', () => {
         const button = e.target.closest('.faq__item-button');
         
         if (button) {
-            button.parentNode.classList.toggle('faq__item--active');
+            button.parentNode.classList.toggle('faq__item-top--active');
         }
     });
 });
+
+function changeImage(img, src) {
+    img.classList.add('fade-out');
+
+    setTimeout(() => {
+        img.src = src;
+
+        img.onload = () => {
+          img.classList.remove('fade-out');
+        };
+    }, 300);
+}
+
+function updateList(ul, newItems) {
+    const oldHeight = ul.scrollHeight;
+    ul.style.height = oldHeight + 'px';
+
+    requestAnimationFrame(() => {
+        ul.innerHTML = newItems;
+
+        const newHeight = ul.scrollHeight;
+
+        ul.style.height = newHeight + 'px';
+
+        ul.addEventListener('transitionend', function handler() {
+            ul.style.height = '';
+            ul.removeEventListener('transitionend', handler);
+        });
+    });
+}
+
+function changeItems({list, index, oldItems, newItems}) {
+    const oldHeight = list.offsetHeight;
+
+    list.innerHTML = '';
+
+    newItems.forEach(text => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        li.style.opacity = 0;
+        li.style.transform = 'translateY(10px)';
+        list.appendChild(li);
+    });
+
+    const newHeight = list.offsetHeight;
+    list.style.height = oldHeight + 'px';
+
+    void list.offsetHeight;
+
+    gsap.to(list, {
+        duration: 0.3,
+        height: newHeight,
+        ease: "power2.out",
+        onComplete: () => {
+        list.style.height = 'auto';
+        }
+    });
+
+    gsap.to(list.querySelectorAll('li'), {
+        duration: 0.3,
+        opacity: 1,
+        y: 0,
+        stagger: 0.05,
+        ease: "power2.out"
+    });
+
+    index++;
+}

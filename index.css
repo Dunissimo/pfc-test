@@ -91,6 +91,7 @@
 .points__rate {
     margin-bottom: 40px;
     display: flex;
+    align-items: center;
     gap: 16px;
 }
 
@@ -104,6 +105,12 @@
 
 .points__rate-text-par {
     margin: 0;
+    letter-spacing: 0;
+}
+
+.points__rate__image {
+    width: 62px;
+    height: 62px;
 }
 
 .points__title {
@@ -118,6 +125,8 @@
     text-align: center;
     background: #FCBC00;
 }
+
+
 
 .points__list {
     display: flex;
@@ -167,6 +176,8 @@
     display: flex;
     align-items: end;
     justify-content: space-between;
+    flex-wrap: wrap;
+    row-gap: 20px;
 }
 
 .points__item-row .points__item-description {
@@ -187,12 +198,15 @@
 }
 
 .rank__list {
+    width: 100%;
+    overflow: auto;
     display: flex;
     gap: 20px;
 }
 
 .rank__item {
-    width: calc(25% - 10px);
+    /* width: calc(25% - 10px); */
+    width: 200px;
     padding: 7px 15px;
     border-radius: 10px;
     background: #05314E;
@@ -208,11 +222,13 @@
 
 .rank__item--active {
     background: #FCBC00;
+    pointer-events: none;
 }
 
 .rank__item span {
     margin: 0;
     display: block;
+    white-space: nowrap;
 }
 
 .rank__item span:first-child {
@@ -235,6 +251,15 @@
     align-items: center;
 }
 
+.rank__current-item-image img {
+    transition: opacity 0.3s ease;
+    opacity: 1;
+}
+
+.rank__current-item-image img.fade-out {
+    opacity: 0;
+}
+
 .rank__current-item-required {
     width: calc(50% - 10px);
 }
@@ -250,10 +275,20 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    overflow: hidden; /* важно для высоты */
+    transition: background 0.3s;
 }
 
 .rank__current-item-required ul li {
     font-weight: 500;
+    transition: opacity 0.3s ease;
+    opacity: 1;
+    letter-spacing: 0;
+}
+
+.rank__current-item-required ul li.hidden {
+  opacity: 0;
+  position: absolute;
 }
 
 
@@ -263,9 +298,44 @@
 }
 
 .achievements__slide {
+    padding-bottom: 40px;
     display: flex;
     flex-direction: column;
     text-align: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.achievements__slide:hover .achievements__slide-description {
+    width: 70%;
+    padding: 10px 15px;
+    text-align: center;
+    background: #E7EDF3;
+    box-shadow: 0px 2px 5px 0px #00000026;
+    color: #05314E;
+    font-size: 12px;
+    border-radius: 10px;
+    display: block;
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100%) translateY(-60px);
+}
+
+.achievements__slide:hover .achievements__slide-description::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    display: block;
+    background: #E7EDF3;
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.achievements__slide-description {
+    display: none;
 }
 
 .achievements__slide-points {
@@ -278,6 +348,19 @@
     font-weight: 700;
     display: block;
     border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.achievements__slide-points::before {
+    content: '';
+    background: url('./images/loyalty-program-join.svg');
+    background-size: cover;
+    width: 12px;
+    height: 12px;
+    display: block;
 }
 
 .achievements__slide-title {
@@ -285,6 +368,10 @@
     display: block;
     font-size: 20px;
     font-weight: 500;
+}
+
+.achievements__button {
+    margin-top: 0;
 }
 
 .tasks__description {
@@ -317,6 +404,10 @@
 }
 .tasks__item:nth-child(3) {
     background-image: url('./images/tasks-3-bg.png');
+}
+
+.tasks__item-image {
+    max-width: 100%;
 }
 
 .tasks__item-badge {
@@ -387,10 +478,14 @@
     background: #268FEC;
     color: #fff;
     position: relative;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
 }
 
 .ref__title {
-    max-width: 632px;
     margin: 0;
     margin-bottom: 16px;
     font-size: 30px;
@@ -398,7 +493,6 @@
 }
 
 .ref__description {
-    max-width: 632px;
     margin-bottom: 40px;
     color: #E7EDF3;
     line-height: 130%;
@@ -415,9 +509,9 @@
 }
 
 .ref__bg {
-    position: absolute;
-    top: 0;
-    right: 42px;
+    width: 50%;
+    display: block;
+    margin-bottom: -50px;
 }
 
 
@@ -442,7 +536,9 @@
     height: 20px;
 }
 
-
+.faq {
+    overflow: hidden;
+}
 
 .faq__title {
     margin: 0;
@@ -458,31 +554,38 @@
 
 .faq__item {
     padding: 16px 0;
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
     box-shadow: 0 -1px 0 0 #E8EDF0 inset;
+    position: relative;
 }
 
-.faq__item--active .faq__item-answer {
+.faq__item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.faq__item-top--active + .faq__item-answer {
     max-height: 1000px;
-    margin-top: 10px;
+    margin-top: 20px;
     opacity: 1;
 }
 
-.faq__item--active .faq__item-button {
+.faq__item-top--active .faq__item-button {
     transform: rotate(45deg);
-}
-
-.faq__item-text {
-    padding: 16px 0;
-    padding-right: 45px;
 }
 
 .faq__item-answer {
     max-height: 0;
     opacity: 0;
     transition: .3s;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.faq__item-answer p {
+    margin: 0;
 }
 
 .faq__item-button {
@@ -503,6 +606,7 @@
 }
 
 .faq__item-question {
+    padding: 16px 0;
     font-size: 20px;
     font-weight: 500;
     color: #000;

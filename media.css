@@ -1,0 +1,210 @@
+@media (max-width: 1199px) {
+    .wrapper {
+        padding: 0 48px;
+    }
+
+    .loyalty-program__join {
+        margin-bottom: 60px;
+    }
+    
+    .loyalty-program__bars {
+        width: 100%;
+        margin: 0 auto;
+        margin-bottom: -50px;
+        display: block;
+        position: static;
+    }
+
+    .loyalty-program__title br {
+        display: none;
+    }
+
+    .loyalty-program__par {
+        max-width: 100%;
+    }
+
+    .points__list {
+        flex-wrap: wrap;
+    }
+
+    .points__list--earn .points__item {
+        width: calc(50% - 10px);
+    }
+}
+
+@media (max-width: 1023px) {
+    .loyalty-block {
+        padding: 38px;
+    }
+
+    .loyalty-program__title br {
+        display: block;
+    }
+
+    .loyalty-program {
+        padding: 30px 38px;
+    }
+
+    .loyalty-program__bars {
+        margin-bottom: -30px;
+    }
+
+    .points__item-title {
+        font-size: 20px;
+    }
+
+    .points__item-row .points__item-description {
+        font-size: 59px;
+    }
+
+    .points__title {
+        padding: 10px;
+        font-size: 20px;
+    }
+
+    .rank__item span:first-child {
+        font-size: 20px;
+    }
+
+    .tasks__item {
+        padding: 13px 0;
+    }
+
+    .ref__bg {
+        margin-bottom: -42px;
+        margin-right: -25px;
+    }
+
+    .share__title {
+        text-align: center;
+    }
+
+    .faq__item-button {
+        width: 40px;
+        height: 40px;
+        background-size: 50%;
+    }
+}
+
+@media (max-width: 767px) {
+    .wrapper {
+        padding: 0 15px;
+    }
+
+    .loyalty-button {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .loyalty-block {
+        padding: 25px;
+    }
+    
+    .loyalty-program {
+        padding: 25px;
+    }
+
+    .loyalty-program__bars {
+        margin-bottom: -25px;
+    }
+
+    .loyalty-program__image {
+        width: 54%;
+        max-width: 231px;   
+        margin-bottom: 20px;
+    }
+
+    .loyalty-program__title {
+        font-size: 26px;
+    }
+
+    .loyalty-program__par {
+        font-size: 16px;
+    }
+
+    .loyalty-program__join {
+        margin-top: 40px;
+    }
+
+    .rank__current-item {
+        flex-direction: column;
+    }
+
+    .rank__current-item-image {
+        height: 138px;
+        order: 2;
+    }
+
+    .rank__current-item-image img {
+        max-width: 100%;
+    }
+
+    .rank__current-item-image,
+    .rank__current-item-required {
+        width: 100%;
+    }
+
+    .rank__current-item-required ul {
+        padding: 12px;
+        padding-left: 32px;
+    }
+
+    .slider-button-prev {
+        left: -24px;
+    }
+
+    .slider-button-next {
+        right: -24px;
+    }
+
+    .tasks__list {
+        flex-direction: column;
+    }
+
+    .tasks__item {
+        width: 100%;
+    }
+
+    .ref {
+        flex-direction: column;
+    }
+
+    .ref__bg {
+        width: fit-content;
+        margin: 0 auto;
+        margin-bottom: -30px;
+    }
+
+    .share {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .faq__item-question {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .loyalty-button {
+        padding: 12px 12px;
+    }
+
+    .points__list .points__item {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .points__list--spend .points__item {
+        gap: 20px;
+    }
+
+    .points__rate-text-par:first-child {
+        margin-bottom: 20px;
+    }
+
+    .points__item-row .points__item-description {
+        font-size: 54px;
+    }
+}

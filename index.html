@@ -13,12 +13,12 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 </head>
 <body>
     <div class="wrapper">
         <div class="block-spacing loyalty-program">
             <img class="loyalty-program__image" src="./images/loyalty-program-img.png" alt="">
-            <img class="loyalty-program__bars" src="./images/loyalty-program-bars.png" alt="">
 
             <h1 class="loyalty-program__title">Программа <br> лояльности ФК «Сочи»</h1>
 
@@ -31,6 +31,8 @@
             </p>
 
             <button class="loyalty-button loyalty-button--icon loyalty-program__join">Присоединиться</button>
+            
+            <img class="loyalty-program__bars" src="./images/loyalty-program-bars.png" alt="">
         </div>
 
         <div class="block-spacing loyalty-block video">
@@ -44,7 +46,7 @@
             <h2 class="loyalty-title points__main-title">Зарабатывай и трать баллы</h2>
 
             <div class="points__rate">
-                <img src="./images/points__rate-icon.png" alt="">
+                <img class="points__rate__image" src="./images/points__rate-icon.png" alt="">
                 
                 <div class="points__rate-text">
                     <p class="points__rate-text-par">
@@ -154,7 +156,7 @@
 
             <div class="rank__current-item">
                 <div class="rank__current-item-image">
-                    <img src="./images/rank-1.png" alt="">
+                    <img src="./images/rank-1.png" id="fade-out-image" alt="">
                 </div>
 
                 <div class="rank__current-item-required">
@@ -178,9 +180,11 @@
                         <div class="swiper-slide achievements__slide">
                             <img class="achievements__slide-image" src="./images/achievements-1.png" alt="">
                             
-                            <span class="achievements__slide-points">50</span>
+                            <span class="achievements__slide-points">300</span>
 
                             <span class="achievements__slide-title">Верный Барс</span>
+
+                            <span class="achievements__slide-description">за покупку абонемента на сезон</span>
                         </div>
                         <div class="swiper-slide achievements__slide">
                             <img class="achievements__slide-image" src="./images/achievements-2.png" alt="">
@@ -188,6 +192,8 @@
                             <span class="achievements__slide-points">20</span>
 
                             <span class="achievements__slide-title">Барс Общительный</span>
+
+                            <span class="achievements__slide-description">за первый звонок в колл-центр ФК «Сочи»</span>
                         </div>
                         <div class="swiper-slide achievements__slide">
                             <img class="achievements__slide-image" src="./images/achievements-3.png" alt="">
@@ -195,13 +201,17 @@
                             <span class="achievements__slide-points">50</span>
 
                             <span class="achievements__slide-title">Преданный Барс</span>
+
+                            <span class="achievements__slide-description">за подписку на все соц. сети клуба</span>
                         </div>
                         <div class="swiper-slide achievements__slide">
                             <img class="achievements__slide-image" src="./images/achievements-4.png" alt="">
                             
-                            <span class="achievements__slide-points">50</span>
+                            <span class="achievements__slide-points">20</span>
 
                             <span class="achievements__slide-title">Барс Кропотливый</span>
+
+                            <span class="achievements__slide-description">за заполнение всех полей в личном кабинете</span>
                         </div>
                         <div class="swiper-slide achievements__slide">
                             <img class="achievements__slide-image" src="./images/achievements-5.png" alt="">
@@ -209,6 +219,8 @@
                             <span class="achievements__slide-points">150</span>
 
                             <span class="achievements__slide-title">Барс Привилегированный</span>
+
+                            <span class="achievements__slide-description">за покупку 10 VIP-билетов</span>
                         </div>
                         <div class="swiper-slide achievements__slide">
                             <img class="achievements__slide-image" src="./images/achievements-6.png" alt="">
@@ -216,6 +228,8 @@
                             <span class="achievements__slide-points">100</span>
 
                             <span class="achievements__slide-title">Барс Брендированный</span>
+
+                            <span class="achievements__slide-description">за покупку атрибутики ФК «Сочи» на сумму от 5000 руб.</span>
                         </div>
                         <div class="swiper-slide achievements__slide">
                             <img class="achievements__slide-image" src="./images/achievements-7.png" alt="">
@@ -223,6 +237,8 @@
                             <span class="achievements__slide-points">50</span>
 
                             <span class="achievements__slide-title">Барс Наблюдательный</span>
+
+                            <span class="achievements__slide-description">за покупку билета в день старта продаж</span>
                         </div>
                         <div class="swiper-slide achievements__slide">
                             <img class="achievements__slide-image" src="./images/achievements-8.png" alt="">
@@ -230,6 +246,8 @@
                             <span class="achievements__slide-points">100</span>
 
                             <span class="achievements__slide-title">Барсиня</span>
+
+                            <span class="achievements__slide-description">каждой женщине за покупку билетов на 5 домашних матчей</span>
                         </div>
                         <div class="swiper-slide achievements__slide">
                             <img class="achievements__slide-image" src="./images/achievements-9.png" alt="">
@@ -237,6 +255,8 @@
                             <span class="achievements__slide-points">50</span>
 
                             <span class="achievements__slide-title">Барс Дружелюбный</span>
+                            
+                            <span class="achievements__slide-description">за регистрацию друга по реферальной ссылке</span>
                         </div>
                         <div class="swiper-slide achievements__slide">
                             <img class="achievements__slide-image" src="./images/achievements-10.png" alt="">
@@ -244,6 +264,8 @@
                             <span class="achievements__slide-points">200</span>
 
                             <span class="achievements__slide-title">Барс Теплолюбивый</span>
+
+                            <span class="achievements__slide-description">за покупку летне-осеннего абонемента на 1-й круг</span>
                         </div>
                     </div>
                 </div>
@@ -253,7 +275,7 @@
             </div>
             
 
-            <button class="loyalty-button loyalty-button--centered">Смотреть мои достижения</button>
+            <button class="loyalty-button loyalty-button--centered achievements__button">Смотреть мои достижения</button>
         </div>
 
         <div class="block-spacing loyalty-block tasks">
@@ -370,18 +392,23 @@
         </div>
 
         <div class="block-spacing loyalty-block ref">
-            <h2 class="ref__title">Приглашай друзей, и получайте баллы вместе!</h2>
+            <div class="">
+                <h2 class="ref__title">Приглашай друзей, и получайте баллы вместе!</h2>
 
             <p class="ref__description">Копируйте реферальную ссылку в личном кабинете и отправляйте друзьям. При регистрации вашего друга по этой ссылке вы получите 50 баллов, и ваш друг получит 50 приветственных баллов!</p>
             
             <button class="loyalty-button ref__button">Пригласить друга</button>
+            </div>
 
-            <img class="ref__bg" src="./images/ref-bg.png" alt="">
+            <picture class="ref__bg">
+                <source srcset="./images/ref-bg-2.png" media="(max-width: 1023px)">
+            <img src="./images/ref-bg.png" alt="">
+        </picture>
         </div>
 
         <div class="block-spacing loyalty-block share">
             <h2 class="loyalty-title share__title">Правила программы лояльности «Барс»</h2>
-            <button class="loyalty-button loyalty-button--icon share__button">Прочитать</button>
+            <a class="loyalty-button loyalty-button--icon share__button" href="https://store.pfcsochi.ru/pravila_loyalnosti_2024_2025.pdf" target="_blank">Прочитать</a>
         </div>
 
         <div class="block-spacing loyalty-block faq">
@@ -389,51 +416,221 @@
 
             <div class="faq__list">
                 <div class="faq__item">
-                    <div class="faq__item-text">
+                    <div class="faq__item-top">
                         <div class="faq__item-question">Как вступить в Программу лояльности?</div>
-                        <div class="faq__item-answer">Ответ #1</div>
+                        <div class="faq__item-button"></div>
                     </div>
-                    <div class="faq__item-button"></div>
+                    <div class="faq__item-answer">
+                        <p>
+                            Для принятия участия в Программе лояльности просто зарегистрируйтесь и/или авторизуйтесь на 
+                            официальном сайте Интернет-магазина ФК «Сочи» 
+                            <a href="https://store.pfcsochi.ru/" target="_blank">https://store.pfcsochi.ru/</a>.
+                        </p>
+                    </div>
                 </div>
-                
+
                 <div class="faq__item">
-                    <div class="faq__item-text">
+                    <div class="faq__item-top">
                         <div class="faq__item-question">Что такое Баллы?</div>
-                        <div class="faq__item-answer">Ответ #2</div>
+                        <div class="faq__item-button"></div>
                     </div>
-                    <div class="faq__item-button"></div>
+                    <div class="faq__item-answer">
+                        <p>
+                            <b>«Баллы»</b> – условные виртуальные единицы, начисляемые на ваш аккаунт в Личном кабинете в зависимости от суммы покупок, полученных Достижений, выполненных Заданий, а также списываемые по вашему желанию на Билеты, Абонементы, Подарочные сертификаты, Атрибутику для получения Скидки.
+                        </p>
+                        <p>
+                            <b>Номинал 1 Балла эквивалентен 1 рублю.</b>
+                        </p>
+                        <p>
+                            <b>Какой&nbsp;размер кешбека?</b><br>
+                                Процент начисления Баллов с покупок зависит от Ранга - чем выше Ранг, тем больший размер кешбека Баллами.
+                        </p>
+                        <div>
+                            <b>Способы начисления Баллов: </b><b> </b><br>
+                                –&nbsp;покупка Билетов, Абонементов, Подарочных сертификатов и Атрибутики; <br>
+                                –&nbsp;получение Достижения; <br>
+                                –&nbsp;выполнение Задания.<br>
+                        </div>
+                        <div>
+                            <b>Способы списания Баллов: </b> <br>
+                                –&nbsp;покупка Билетов, Абонементов, Подарочных сертификатов (возможно списание не более 90% от стоимости Заказа); <br>
+                                –&nbsp;покупка Атрибутики (возможно списание не более 50% от стоимости Заказа).<br>
+                        </div>
+
+                        <div>
+                            <b>Срок действия&nbsp;Баллов</b><br>
+                                Баллы бывают как бессрочные, так и с ограниченным сроком действия (дата сгорания указывается в соответствующем разделе Личного кабинета).
+                        </div>
+                        <i>Одновременное применение Скидки, Промокода и списание Баллов невозможно.</i>
+                    </div>
                 </div>
                 
                 <div class="faq__item">
-                    <div class="faq__item-text">
+                    <div class="faq__item-top">
                         <div class="faq__item-question">Что такое Ранг?</div>
-                        <div class="faq__item-answer">Ответ #3</div>
+                        <div class="faq__item-button"></div>
                     </div>
-                    <div class="faq__item-button"></div>
+                    <div class="faq__item-answer">
+                        <p>
+                            <b>«Ранг»</b> – общий показатель вашей активности. Чем выше Ранг, тем выше процент кешбэка Баллами, который
+                            начисляется на покупки Билетов, Абонементов, Подарочных сертификатов и Атрибутики. Для перехода на каждый
+                            последующий Ранг необходимо выполнить перечень условий.
+                        </p>
+                        <p>
+                            <b>Для перехода на новый Ранг нужно выполнить условия:</b>
+                        </p>
+                        <table border="1" cellspacing="0" cellpadding="8" style="border-collapse: collapse; width: 100%; text-align: left;">
+                            <thead>
+                                <tr style="background-color: #f2f2f2;">
+                                    <th>
+                                        <b>Наименование Ранга</b>
+                                    </th>
+                                    <th>
+                                        <b>Условие перехода</b>
+                                    </th>
+                                    <th>
+                                        <b>Размер кешбэка Баллами</b>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="text-align: center;">
+                                        <b>Новичок</b>
+                                    </td>
+                                    <td>
+                                        • Зарегистрироваться и/или авторизоваться на сайте интернет-магазина
+                                    </td>
+                                    <td style="text-align: center;">
+                                        5%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center;">
+                                        <b>Любитель</b>
+                                    </td>
+                                    <td>
+                                        • Приобрести Билеты, Абонементы и Атрибутику на сумму от <b>100 000 ₽</b><br>
+                                        • Получить <b>5 Достижений</b><br>
+                                        • Пройти <b>1 Челлендж</b><br>
+                                        • Выполнить <b>1 Задание</b>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        10%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center;">
+                                        <b>Эксперт</b>
+                                    </td>
+                                    <td>
+                                        • Приобрести Билеты, Абонементы и Атрибутику на сумму от <b>200 000 ₽</b><br>
+                                        • Получить <b>10 Достижений</b><br>
+                                        • Пройти <b>2 Челленджа</b><br>
+                                        • Выполнить <b>2 Задания</b>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        15%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center;">
+                                        <b>Мастер</b>
+                                    </td>
+                                    <td>
+                                        • Приобрести Билеты, Абонементы и Атрибутику на сумму от <b>350 000 ₽</b><br>
+                                        • Получить <b>15 Достижений</b><br>
+                                        • Пройти <b>3 Челленджа</b><br>
+                                        • Выполнить <b>3 Задания</b>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        20%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center;">
+                                        <b>Легенда</b>
+                                    </td>
+                                    <td>
+                                        • Приобрести Билеты, Абонементы и Атрибутику на сумму от <b>500 000 ₽</b><br>
+                                        • Получить <b>20 Достижений</b><br>
+                                        • Пройти <b>4 Челленджа</b><br>
+                                        • Выполнить <b>4 Задания</b>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        25%
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-                
+
                 <div class="faq__item">
-                    <div class="faq__item-text">
+                    <div class="faq__item-top">
                         <div class="faq__item-question">Что такое Достижения?</div>
-                        <div class="faq__item-answer">Ответ #4</div>
+                        <div class="faq__item-button"></div>
                     </div>
-                    <div class="faq__item-button"></div>
+                    <div class="faq__item-answer">
+                        <p>
+                            «Достижения» – это награды за активность в виде иконки с разными прозвищами Барса, маскота ФК «Сочи».
+                        </p>
+
+                        <p>
+                            Для получения каждого Достижения нужно выполнить условия, прописанные под каждой соответствующей иконкой Достижения.
+                        </p>
+                    </div>
                 </div>
-                
+
                 <div class="faq__item">
-                    <div class="faq__item-text">
+                    <div class="faq__item-top">
                         <div class="faq__item-question">Что такое Задания?</div>
-                        <div class="faq__item-answer">Ответ #5</div>
+                        <div class="faq__item-button"></div>
                     </div>
-                    <div class="faq__item-button"></div>
+                    <div class="faq__item-answer">
+                        <p>
+                            <b>«Задания»</b> – это способ зарабатывания Баллов, при котором надо выполнять задания к каждому матчу: «Угадай
+                            счёт», «Угадай, кто забьёт гол», «Угадай стартовый состав».
+                        </p>
+                        <p>
+                            Срок доступности каждого Задания для выполнения – с момента старта продаж и вплоть до окончания дня, предшествующего
+                            дню Матча.&nbsp; В день Матча Задания закрыты для редактирования.
+                        </p>
+                        <p>
+                            <b>Возможность прохождения заданий появляется при покупке билетов на матчи.</b>
+                        </p>
+                        <p>
+                            Для выполнения Задания «Угадай счёт» необходимо ввести цифры предполагаемого счёта игры. Задание считается успешно
+                            выполненным, если счёт игры угадан.
+                        </p>
+                        <p>
+                            Для выполнения Задания «Угадай, кто забьёт гол» необходимо выбрать карточку одного футболиста. Задание считается
+                            успешно выполненным, если выбранный футболист забьёт гол в первом тайме.
+                        </p>
+                        <p>
+                            Для выполнения Задания «Угадай стартовый состав» необходимо выбрать 11 карточек футболистов. Задание считается
+                            успешно выполненным, если все выбранные футболисты присутствуют в стартовом составе Матча.
+                        </p>
+                    </div>
                 </div>
-                
+
                 <div class="faq__item">
-                    <div class="faq__item-text">
+                    <div class="faq__item-top">
                         <div class="faq__item-question">Что делать, если остались вопросы?</div>
-                        <div class="faq__item-answer">Очень длинный длинный длинный длинный длинный длинный длинный длинный длинный длинный длинный длинный ответ #6</div>
+                        <div class="faq__item-button"></div>
                     </div>
-                    <div class="faq__item-button"></div>
+                    <div class="faq__item-answer">
+                        <p>
+                            Вы можете поделиться с нами своими вопросами или мнением, написав на адрес электронной почты&nbsp;<a
+                                href="mailto:loyal@pfcsochi.ru">loyal@pfcsochi.ru</a>
+                        </p>
+                        <p>
+                            Мы постарались сделать сервис покупки товаров и услуг ФК «Сочи» максимально удобным и увлекательным.
+                        </p>
+                        <p>
+                            Искренне будем рады обратной связи!
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
